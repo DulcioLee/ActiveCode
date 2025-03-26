@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\HelloWorld\bin\Debug\net9.0\HelloWorld.exe
+L:\Code\ActiveCode\CSharp\HelloWorld\bin\Debug\net9.0\HelloWorld.deps.json
+L:\Code\ActiveCode\CSharp\HelloWorld\bin\Debug\net9.0\HelloWorld.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\HelloWorld\bin\Debug\net9.0\HelloWorld.dll
+L:\Code\ActiveCode\CSharp\HelloWorld\bin\Debug\net9.0\HelloWorld.pdb
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.sourcelink.json
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.dll
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\refint\HelloWorld.dll
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.pdb
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\HelloWorld.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\HelloWorld\obj\Debug\net9.0\ref\HelloWorld.dll
