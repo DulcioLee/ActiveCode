@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "scrapeCode": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

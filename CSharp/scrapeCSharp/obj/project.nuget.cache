@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "9cIDTueFGLw=",
+  "success": true,
+  "projectFilePath": "L:\\Work Items\\scrapeCode\\scrapeCode.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\leedu\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.21.0\\microsoft.visualstudio.azure.containers.tools.targets.1.21.0.nupkg.sha512"
+  ],
+  "logs": []
+}
