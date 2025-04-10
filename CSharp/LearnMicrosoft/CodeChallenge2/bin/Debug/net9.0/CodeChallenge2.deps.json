@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "CodeChallenge2/1.0.0": {
+        "runtime": {
+          "CodeChallenge2.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "CodeChallenge2/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

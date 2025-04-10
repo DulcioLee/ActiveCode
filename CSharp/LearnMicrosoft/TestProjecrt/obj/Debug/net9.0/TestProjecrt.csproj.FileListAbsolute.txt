@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\bin\Debug\net9.0\TestProjecrt.exe
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\bin\Debug\net9.0\TestProjecrt.deps.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\bin\Debug\net9.0\TestProjecrt.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\bin\Debug\net9.0\TestProjecrt.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\bin\Debug\net9.0\TestProjecrt.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.sourcelink.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\refint\TestProjecrt.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\TestProjecrt.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\TestProjecrt\obj\Debug\net9.0\ref\TestProjecrt.dll

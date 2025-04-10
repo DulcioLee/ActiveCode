@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\bin\Debug\net9.0\CodeChallenge2.exe
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\bin\Debug\net9.0\CodeChallenge2.deps.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\bin\Debug\net9.0\CodeChallenge2.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\bin\Debug\net9.0\CodeChallenge2.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\bin\Debug\net9.0\CodeChallenge2.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.sourcelink.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\refint\CodeChallenge2.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\CodeChallenge2.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\CodeChallenge2\obj\Debug\net9.0\ref\CodeChallenge2.dll

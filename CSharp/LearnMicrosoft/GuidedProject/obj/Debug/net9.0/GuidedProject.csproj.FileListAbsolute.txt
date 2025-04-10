@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\bin\Debug\net9.0\GuidedProject.exe
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\bin\Debug\net9.0\GuidedProject.deps.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\bin\Debug\net9.0\GuidedProject.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\bin\Debug\net9.0\GuidedProject.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\bin\Debug\net9.0\GuidedProject.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.sourcelink.json
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\refint\GuidedProject.dll
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.pdb
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\GuidedProject.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\LearnMicrosoft\GuidedProject\obj\Debug\net9.0\ref\GuidedProject.dll
