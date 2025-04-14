@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj": {}
+    "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj": {}
   },
   "projects": {
-    "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj": {
+    "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
+        "projectUniqueName": "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
         "projectName": "RestaurantList",
-        "projectPath": "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
+        "projectPath": "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
         "packagesPath": "C:\\Users\\leedu\\.nuget\\packages\\",
-        "outputPath": "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\obj\\",
+        "outputPath": "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -85,7 +85,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

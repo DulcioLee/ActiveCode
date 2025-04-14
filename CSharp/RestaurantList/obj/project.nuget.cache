@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "b56avnYICy8=",
+  "dgSpecHash": "ieWNsYW0vYo=",
   "success": true,
-  "projectFilePath": "L:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
+  "projectFilePath": "l:\\Code\\ActiveCode\\CSharp\\RestaurantList\\RestaurantList.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\leedu\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\leedu\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

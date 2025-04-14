@@ -8,8 +8,8 @@ namespace RestaurantList.Models
     public class Dish
     {
         public int Id { get; set; }
-        public string Name { get; set; }    
+        public required string Name { get; set; }    
         public decimal Price { get; set; }
-        public List<RestaurantDish> RestaurantDishes { get; set; }
+        public required List<RestaurantDish> RestaurantDishes { get; set; }
     }
 }
