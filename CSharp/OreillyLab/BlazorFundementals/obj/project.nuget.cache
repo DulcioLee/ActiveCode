@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "5KgJqk/Zoso=",
+  "dgSpecHash": "4hVkHzOplCQ=",
   "success": true,
-  "projectFilePath": "L:\\Code\\CSharpLab\\OreillyLab\\BlazorFundementals\\BlazorFundementals.csproj",
+  "projectFilePath": "L:\\Code\\ActiveCode\\CSharp\\OreillyLab\\BlazorFundementals\\BlazorFundementals.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\leedu\\.nuget\\packages\\microsoft.aspnetcore.authorization\\9.0.4\\microsoft.aspnetcore.authorization.9.0.4.nupkg.sha512",
     "C:\\Users\\leedu\\.nuget\\packages\\microsoft.aspnetcore.components\\9.0.4\\microsoft.aspnetcore.components.9.0.4.nupkg.sha512",

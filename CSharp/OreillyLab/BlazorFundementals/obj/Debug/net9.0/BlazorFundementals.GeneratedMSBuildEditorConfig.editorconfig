@@ -13,41 +13,41 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = BlazorFundementals
 build_property.RootNamespace = BlazorFundementals
-build_property.ProjectDir = L:\Code\CSharpLab\OreillyLab\BlazorFundementals\
+build_property.ProjectDir = L:\Code\ActiveCode\CSharp\OreillyLab\BlazorFundementals\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = false
 build_property.RazorLangVersion = 9.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = L:\Code\CSharpLab\OreillyLab\BlazorFundementals
+build_property.MSBuildProjectDirectory = L:\Code\ActiveCode\CSharp\OreillyLab\BlazorFundementals
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 9.0
 build_property.EnableCodeStyleSeverity = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/App.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/Pages/Counter.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/Pages/Home.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/Pages/Weather.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcV2VhdGhlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/_Imports.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/Layout/MainLayout.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-gv6ab7rmrq
 
-[L:/Code/CSharpLab/OreillyLab/BlazorFundementals/Layout/NavMenu.razor]
+[L:/Code/ActiveCode/CSharp/OreillyLab/BlazorFundementals/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-t1lolamodj
