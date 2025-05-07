@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "9itxdsdmA938JAVLJgjBTtfdAttNfBNT4SQkjN0Y1GY=",
+  "Source": "Webapp1",
+  "BasePath": "_content/Webapp1",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
