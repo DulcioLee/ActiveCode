@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import subprocess
 import requests
+import shutil
 
 def run_nmap_scan(ip):
     """
@@ -10,14 +11,20 @@ def run_nmap_scan(ip):
         ip (str): The target IP address.
     
     Returns:
-        str: The output of the Nmap scan.
+        str: The output of the Nmap scan or an error message if nmap is not available.
     """
+    # Check if nmap is installed
+    if not shutil.which("nmap"):
+        return "Error: Nmap is not installed or not in the system's PATH."
+
     # Prepare the Nmap command with version detection (-sV) for port 80 only (-p 80)
     command = ["nmap", "-sV", "-p", "80", ip]
     
     try:
+        # Ensure user input is sanitized before using in subprocess
+        sanitized_command = [arg for arg in command if isinstance(arg, str) and arg.isprintable()]
         # Run the command and capture the output.
-        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(sanitized_command, capture_output=True, text=True, timeout=30)
         output = result.stdout
         return output
     except subprocess.TimeoutExpired:
