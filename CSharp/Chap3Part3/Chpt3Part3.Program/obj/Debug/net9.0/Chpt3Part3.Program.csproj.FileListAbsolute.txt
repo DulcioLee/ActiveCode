@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\bin\Debug\net9.0\Chpt3Part3.Program.exe
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\bin\Debug\net9.0\Chpt3Part3.Program.deps.json
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\bin\Debug\net9.0\Chpt3Part3.Program.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\bin\Debug\net9.0\Chpt3Part3.Program.dll
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\bin\Debug\net9.0\Chpt3Part3.Program.pdb
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.sourcelink.json
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.dll
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\refint\Chpt3Part3.Program.dll
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.pdb
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\Chpt3Part3.Program.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\Chap3Part3\Chpt3Part3.Program\obj\Debug\net9.0\ref\Chpt3Part3.Program.dll

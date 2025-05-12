@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\bin\Debug\net9.0\Chap5Part.Program.exe
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\bin\Debug\net9.0\Chap5Part.Program.deps.json
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\bin\Debug\net9.0\Chap5Part.Program.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\bin\Debug\net9.0\Chap5Part.Program.dll
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\bin\Debug\net9.0\Chap5Part.Program.pdb
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.sourcelink.json
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.dll
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\refint\Chap5Part.Program.dll
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.pdb
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\Chap5Part.Program.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\Chap5Part2\Chap5Part.Program\obj\Debug\net9.0\ref\Chap5Part.Program.dll
