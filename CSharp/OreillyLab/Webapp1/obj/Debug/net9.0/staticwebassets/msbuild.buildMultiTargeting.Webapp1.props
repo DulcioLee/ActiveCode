@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Webapp1.props" />
-</Project>

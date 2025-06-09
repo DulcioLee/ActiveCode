@@ -1,6 +1,0 @@
-@Webapp1_HostAddress = http://localhost:5028
-
-GET {{Webapp1_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
