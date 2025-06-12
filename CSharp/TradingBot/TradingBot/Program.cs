@@ -21,16 +21,13 @@ class Program
             await bot.PrintAccountsAsync();
             await bot.PrintMarketMoversAsync();
 
-            // Run and print the result of the BasicMovingAverageStrategy for AAPL with Schwab-supported periods
-            await bot.PrintMovingAverageTradeSignalAsync(
-                "AAPL",
-                fastPeriod: 5,
-                slowPeriod: 10,
-                rsiPeriod: 5
+            // Call the high-level screener processing method (all logic and config is outside Program.cs)
+            await bot.ProcessScreenersAndAnalyzeSymbolsAsync(
+                TradingBot.DefaultScreeners.ScreenerIds
             );
 
-            // Keep the console open for user review
-            Console.ReadLine();
+            // If you want to keep the console open after stopping the loop, uncomment:
+            // Console.ReadLine();
         }
         catch (Exception ex)
         {

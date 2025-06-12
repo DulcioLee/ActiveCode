@@ -67,21 +67,21 @@ namespace TradingBot.Strategies
 
             double? currRsi = _rsi.Calculate(closes, rsiPeriod);
 
-            if (
-                (prevFastSma <= prevSlowSma)
-                && (currFastSma > currSlowSma)
-                && currRsi.HasValue
-                && (currRsi.Value < 70)
-            )
+            // Print indicator values for debugging
+            Console.WriteLine($"[DEBUG] prevFastSMA: {prevFastSma}, prevSlowSMA: {prevSlowSma}");
+            Console.WriteLine($"[DEBUG] currFastSMA: {currFastSma}, currSlowSMA: {currSlowSma}");
+            Console.WriteLine($"[DEBUG] currRSI: {(currRsi.HasValue ? currRsi.Value.ToString("F2") : "n/a")}");
+            if (closes.Count > 0)
+            {
+                Console.WriteLine($"[DEBUG] Current price (last close): {closes[^1]}");
+            }
+
+            // Relaxed logic: BUY if fast SMA > slow SMA and RSI < 70, SELL if fast SMA < slow SMA and RSI > 30
+            if (currFastSma > currSlowSma && currRsi.HasValue && currRsi.Value < 70)
             {
                 return "BUY";
             }
-            else if (
-                (prevFastSma >= prevSlowSma)
-                && (currFastSma < currSlowSma)
-                && currRsi.HasValue
-                && (currRsi.Value > 30)
-            )
+            else if (currFastSma < currSlowSma && currRsi.HasValue && currRsi.Value > 30)
             {
                 return "SELL";
             }

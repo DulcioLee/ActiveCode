@@ -43,7 +43,8 @@ namespace TradingBot.Services
 
         public async Task<List<(string Id, string Description)>> GetAccountsAsync()
         {
-            if (_client == null) throw new InvalidOperationException("Not authenticated");
+            if (_client == null)
+                throw new InvalidOperationException("Not authenticated");
             var accountsJson = await _client.GetAccountsAsync();
             var result = new List<(string, string)>();
             if (accountsJson == null)
@@ -103,7 +104,8 @@ namespace TradingBot.Services
         public async Task<List<SchwabClient.MarketMover>?> GetTopMarketMoversAsync(
             string symbol,
             string direction,
-            string change)
+            string change
+        )
         {
             if (_client == null)
                 throw new InvalidOperationException("Not authenticated");
@@ -113,7 +115,8 @@ namespace TradingBot.Services
         public async Task<string?> GetTopMarketMoversRawJsonAsync(
             string symbol,
             string direction,
-            string change)
+            string change
+        )
         {
             if (_client == null)
                 throw new InvalidOperationException("Not authenticated");
@@ -232,6 +235,153 @@ namespace TradingBot.Services
                 rsiPeriod
             );
             Console.WriteLine($"Trade signal for {symbol}: {signal}");
+        }
+
+        public async Task PrintQuoteAsync(string symbol)
+        {
+            if (_client == null)
+                throw new InvalidOperationException("Not authenticated");
+            var price = await _client.GetQuoteLastPriceAsync(symbol);
+            if (price.HasValue)
+                Console.WriteLine($"Real-time price for {symbol}: {price.Value}");
+            else
+                Console.WriteLine($"Could not fetch real-time price for {symbol}.");
+        }
+
+        /// <summary>
+        /// Continuously fetches market movers, analyzes each symbol, and runs the strategy on a schedule.
+        /// </summary>
+        /// <param name="intervalSeconds">Interval in seconds between each loop iteration.</param>
+        /// <param name="moverSymbol">Market movers index symbol (e.g., "INDEX_ALL").</param>
+        /// <param name="direction">Direction for movers ("up" or "down").</param>
+        /// <param name="change">Change type ("percent" or "value").</param>
+        /// <param name="fastPeriod">Fast SMA period.</param>
+        /// <param name="slowPeriod">Slow SMA period.</param>
+        /// <param name="rsiPeriod">RSI period.</param>
+        /// <param name="maxSymbols">Maximum number of symbols to analyze per loop (optional, default 5).</param>
+        public async Task RunMarketMoverStrategyLoopAsync(
+            int intervalSeconds = 60,
+            string moverSymbol = "INDEX_ALL",
+            string direction = "up",
+            string change = "percent",
+            int fastPeriod = 5,
+            int slowPeriod = 10,
+            int rsiPeriod = 5,
+            int maxSymbols = 5
+        )
+        {
+            var accessToken = _auth.GetAccessToken();
+            if (string.IsNullOrEmpty(accessToken))
+                throw new InvalidOperationException(
+                    "No access token available. Authenticate first."
+                );
+            var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            while (true)
+            {
+                Console.WriteLine(
+                    $"\n[INFO] Fetching market movers for {moverSymbol} at {DateTime.Now:HH:mm:ss}..."
+                );
+                var movers = await GetTopMarketMoversAsync(moverSymbol, direction, change);
+                if (movers == null || movers.Count == 0)
+                {
+                    Console.WriteLine("[WARN] No market movers found.");
+                }
+                else
+                {
+                    int count = 0;
+                    foreach (var mover in movers)
+                    {
+                        if (count++ >= maxSymbols)
+                            break;
+                        string symbol = mover.Symbol;
+                        Console.WriteLine(
+                            $"\n[INFO] Analyzing symbol: {symbol} ({mover.Description})"
+                        );
+                        try
+                        {
+                            string signal = await strategy.GetTradeSignalAsync(
+                                symbol,
+                                fastPeriod,
+                                slowPeriod,
+                                rsiPeriod
+                            );
+                            Console.WriteLine($"[RESULT] {symbol}: Trade Signal = {signal}");
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine(
+                                $"[ERROR] Analysis failed for {symbol}: {ex.Message}"
+                            );
+                        }
+                    }
+                }
+                Console.WriteLine(
+                    $"[INFO] Waiting {intervalSeconds} seconds before next check...\n"
+                );
+                await Task.Delay(TimeSpan.FromSeconds(intervalSeconds));
+            }
+        }
+
+        /// <summary>
+        /// Processes a list of screener IDs, deduplicates symbols, and runs strategy/indicator logic for each symbol.
+        /// </summary>
+        /// <param name="screenerIds">List of screener IDs to process.</param>
+        /// <param name="direction">Direction for movers ("up" or "down").</param>
+        /// <param name="change">Change type ("percent" or "value").</param>
+        /// <param name="fastPeriod">Fast SMA period.</param>
+        /// <param name="slowPeriod">Slow SMA period.</param>
+        /// <param name="rsiPeriod">RSI period.</param>
+        public async Task ProcessScreenersAndAnalyzeSymbolsAsync(
+            IEnumerable<string> screenerIds,
+            string direction = "up",
+            string change = "percent",
+            int fastPeriod = 5,
+            int slowPeriod = 10,
+            int rsiPeriod = 5
+        )
+        {
+            var accessToken = _auth.GetAccessToken();
+            if (string.IsNullOrEmpty(accessToken))
+                throw new InvalidOperationException(
+                    "No access token available. Authenticate first."
+                );
+            var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            var allSymbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var screenerId in screenerIds)
+            {
+                Console.WriteLine($"\n[INFO] Fetching market movers for screener: {screenerId}");
+                var movers = await GetTopMarketMoversAsync(screenerId, direction, change);
+                if (movers == null || movers.Count == 0)
+                {
+                    Console.WriteLine($"[WARN] No movers found for {screenerId}.");
+                    continue;
+                }
+                foreach (var mover in movers)
+                {
+                    allSymbols.Add(mover.Symbol);
+                }
+            }
+            Console.WriteLine($"\n[INFO] Total unique symbols to analyze: {allSymbols.Count}");
+            foreach (var symbol in allSymbols)
+            {
+                Console.WriteLine($"\n[INFO] Analyzing symbol: {symbol}");
+                try
+                {
+                    string signal = await strategy.GetTradeSignalAsync(
+                        symbol,
+                        fastPeriod,
+                        slowPeriod,
+                        rsiPeriod
+                    );
+                    Console.WriteLine($"[RESULT] {symbol}: Trade Signal = {signal}");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"[ERROR] Analysis failed for {symbol}: {ex.Message}");
+                }
+            }
         }
     }
 }

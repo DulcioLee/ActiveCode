@@ -1,93 +1,85 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Threading.Tasks;
-using System.Collections.Generic;
 
 namespace TradingBot.ApiClients
 {
     public class SchwabClient
     {
-        private readonly string baseUrl = "https://api.schwabapi.com/trader/v1";
-        private readonly string marketDataBaseUrl = "https://api.schwabapi.com/marketdata/v1";
+        private readonly HttpClient _httpClient;
         private readonly string accessToken;
 
-        public SchwabClient(string accessToken)
+        public SchwabClient(string accessToken, HttpClient? httpClient = null)
         {
             this.accessToken = accessToken;
+            _httpClient = httpClient ?? SharedHttpClient.Instance;
+        }
+
+        // Shared static HttpClient for all SchwabClient instances
+        private static class SharedHttpClient
+        {
+            public static readonly HttpClient Instance = CreateClient();
+
+            private static HttpClient CreateClient()
+            {
+                var client = new HttpClient();
+                client.BaseAddress = new Uri("https://api.schwabapi.com/");
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(
+                    new MediaTypeWithQualityHeaderValue("application/json")
+                );
+                return client;
+            }
+        }
+
+        // Helper for authorized GET requests
+        private async Task<string?> GetAsync(string url)
+        {
+            var request = new HttpRequestMessage(HttpMethod.Get, url);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+            var response = await _httpClient.SendAsync(request);
+            var content = await response.Content.ReadAsStringAsync();
+            if (response.IsSuccessStatusCode)
+                return content;
+            return null;
         }
 
         public async Task<string?> GetAccountsAsync(string? fields = null)
         {
-            using var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            var url = $"{baseUrl}/accounts";
+            var url = $"trader/v1/accounts";
             if (!string.IsNullOrEmpty(fields))
                 url += $"?fields={fields}";
-            var response = await httpClient.GetAsync(url);
-            var content = await response.Content.ReadAsStringAsync();
-            if (response.IsSuccessStatusCode)
-            {
-                return content;
-            }
-            else
-            {
-                return null;
-            }
+            return await GetAsync(url);
         }
 
         public async Task<string?> GetAccountDetailsAsync(string accountId)
         {
-            using var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            var response = await httpClient.GetAsync($"{baseUrl}/accounts/{accountId}");
-            var content = await response.Content.ReadAsStringAsync();
-            if (response.IsSuccessStatusCode)
-            {
-                return content;
-            }
-            else
-            {
-                return null;
-            }
+            return await GetAsync($"trader/v1/accounts/{accountId}");
         }
 
         public async Task<string?> GetAccountNumbersAsync()
         {
-            using var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            var url = $"{baseUrl}/accounts/accountNumbers";
-            var response = await httpClient.GetAsync(url);
-            var content = await response.Content.ReadAsStringAsync();
-            if (response.IsSuccessStatusCode)
-            {
-                return content;
-            }
-            else
-            {
-                return null;
-            }
+            return await GetAsync("trader/v1/accounts/accountNumbers");
         }
 
-        public async Task<string?> GetTopMarketMoversRawJsonAsync(string symbol, string direction, string change)
+        public async Task<string?> GetTopMarketMoversRawJsonAsync(
+            string symbol,
+            string direction,
+            string change
+        )
         {
-            using var httpClient = new HttpClient();
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
-            var url = $"{marketDataBaseUrl}/movers/{symbol}?direction={direction}&change={change}";
-            var response = await httpClient.GetAsync(url);
-            var content = await response.Content.ReadAsStringAsync();
-            if (response.IsSuccessStatusCode)
-            {
-                return content;
-            }
-            else
-            {
-                return null;
-            }
+            var url = $"marketdata/v1/movers/{symbol}?direction={direction}&change={change}";
+            return await GetAsync(url);
         }
 
-        public async Task<List<MarketMover>?> GetTopMarketMoversParsedAsync(string symbol, string direction, string change)
+        public async Task<List<MarketMover>?> GetTopMarketMoversParsedAsync(
+            string symbol,
+            string direction,
+            string change
+        )
         {
             var json = await GetTopMarketMoversRawJsonAsync(symbol, direction, change);
             if (json == null)
@@ -122,6 +114,29 @@ namespace TradingBot.ApiClients
             {
                 return null;
             }
+        }
+
+        public async Task<decimal?> GetQuoteLastPriceAsync(string symbol)
+        {
+            var url = $"marketdata/v1/quotes?symbols={symbol}";
+            var json = await GetAsync(url);
+            if (json == null)
+                return null;
+            try
+            {
+                using var doc = JsonDocument.Parse(json);
+                if (doc.RootElement.TryGetProperty(symbol.ToUpperInvariant(), out var quoteElem))
+                {
+                    if (
+                        quoteElem.TryGetProperty("quote", out var quoteObj)
+                        && quoteObj.TryGetProperty("lastPrice", out var lastPriceProp)
+                        && lastPriceProp.TryGetDecimal(out var lastPrice)
+                    )
+                        return lastPrice;
+                }
+            }
+            catch { }
+            return null;
         }
 
         public class MarketMover
