@@ -26,8 +26,8 @@ public class SchwabAuth
     {
         try
         {
-            // Schwab engineer's working format: client_id first, then redirect_uri
-            return $"https://api.schwabapi.com/v1/oauth/authorize?client_id={Uri.EscapeDataString(clientId)}&redirect_uri={Uri.EscapeDataString(redirectUri)}";
+            // Always request the MarketData scope
+            return $"https://api.schwabapi.com/v1/oauth/authorize?client_id={Uri.EscapeDataString(clientId)}&redirect_uri={Uri.EscapeDataString(redirectUri)}&scope=MarketData";
             //$"https://api.schwabapi.com/v1/oauth/authorize?client_id=exbPbBofkHE4u1g5hHfPAizRi4y0KJli&redirect_uri=https://127.0.0.1:5000/callback";
         }
         catch (Exception ex)

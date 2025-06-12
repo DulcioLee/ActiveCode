@@ -155,243 +155,83 @@ namespace TradingBot.Services
 
         public async Task PrintMarketMoversRawJsonAsync(string symbol)
         {
-            var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-            Console.WriteLine($"Market Movers for {symbol}:");
-            Console.WriteLine(moversJson ?? "(null)");
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
         }
 
         public async Task PrintMarketMoverNamesAsync()
         {
-            string[] moverSymbols = ["INDEX_ALL"];
-            foreach (var symbol in moverSymbols)
-            {
-                var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-                if (moversJson != null)
-                {
-                    try
-                    {
-                        using var doc = System.Text.Json.JsonDocument.Parse(moversJson);
-                        var root = doc.RootElement;
-                        if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
-                        {
-                            foreach (var moverElem in root.EnumerateArray())
-                            {
-                                if (moverElem.TryGetProperty("description", out var descProp))
-                                {
-                                    Console.WriteLine(descProp.GetString() ?? "");
-                                }
-                            }
-                        }
-                        else if (root.TryGetProperty("screeners", out var screeners))
-                        {
-                            if (screeners.ValueKind == System.Text.Json.JsonValueKind.Array)
-                            {
-                                foreach (var moverElem in screeners.EnumerateArray())
-                                {
-                                    if (moverElem.TryGetProperty("description", out var descProp))
-                                    {
-                                        Console.WriteLine(descProp.GetString() ?? "");
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    catch
-                    {
-                        // ignore parse errors
-                    }
-                }
-            }
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
         }
 
         public async Task PrintMarketMoversDescriptionsJsonAsync(string symbol)
         {
-            var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-            if (moversJson != null)
-            {
-                try
-                {
-                    using var doc = System.Text.Json.JsonDocument.Parse(moversJson);
-                    var root = doc.RootElement;
-                    var descriptions = new List<string>();
-                    if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
-                    {
-                        foreach (var moverElem in root.EnumerateArray())
-                        {
-                            if (moverElem.TryGetProperty("description", out var descProp))
-                            {
-                                var desc = descProp.GetString();
-                                if (!string.IsNullOrEmpty(desc))
-                                    descriptions.Add(desc);
-                            }
-                        }
-                    }
-                    else if (root.TryGetProperty("screeners", out var screeners))
-                    {
-                        if (screeners.ValueKind == System.Text.Json.JsonValueKind.Array)
-                        {
-                            foreach (var moverElem in screeners.EnumerateArray())
-                            {
-                                if (moverElem.TryGetProperty("description", out var descProp))
-                                {
-                                    var desc = descProp.GetString();
-                                    if (!string.IsNullOrEmpty(desc))
-                                        descriptions.Add(desc);
-                                }
-                            }
-                        }
-                    }
-                    string json = System.Text.Json.JsonSerializer.Serialize(descriptions);
-                    Console.WriteLine(json);
-                }
-                catch
-                {
-                    Console.WriteLine("[]");
-                }
-            }
-            else
-            {
-                Console.WriteLine("[]");
-            }
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
         }
 
         public async Task PrintMarketMoversScreenersDescriptionsJsonAsync(string symbol)
         {
-            var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-            if (moversJson != null)
-            {
-                try
-                {
-                    using var doc = System.Text.Json.JsonDocument.Parse(moversJson);
-                    var root = doc.RootElement;
-                    if (
-                        root.TryGetProperty("screeners", out var screeners)
-                    )
-                    {
-                        if (screeners.ValueKind == System.Text.Json.JsonValueKind.Array)
-                        {
-                            var filtered = new System.Text.Json.Nodes.JsonArray();
-                            foreach (var moverElem in screeners.EnumerateArray())
-                            {
-                                if (moverElem.TryGetProperty("description", out var descProp))
-                                {
-                                    var obj = new System.Text.Json.Nodes.JsonObject
-                                    {
-                                        ["description"] = descProp.GetString() ?? "",
-                                    };
-                                    filtered.Add(obj);
-                                }
-                            }
-                            var result = new System.Text.Json.Nodes.JsonObject
-                            {
-                                ["screeners"] = filtered,
-                            };
-                            Console.WriteLine(result.ToJsonString());
-                            return;
-                        }
-                    }
-                }
-                catch { }
-            }
-            // fallback: print empty screeners array if not found
-            Console.WriteLine("{\"screeners\":[]}");
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
         }
 
         public async Task PrintMarketMoversDescriptionsArrayAsync(string symbol)
         {
-            var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-            var descriptions = new List<System.Text.Json.Nodes.JsonObject>();
-            if (moversJson != null)
-            {
-                try
-                {
-                    using var doc = System.Text.Json.JsonDocument.Parse(moversJson);
-                    var root = doc.RootElement;
-                    if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
-                    {
-                        foreach (var moverElem in root.EnumerateArray())
-                        {
-                            if (moverElem.TryGetProperty("description", out var descProp))
-                            {
-                                descriptions.Add(
-                                    new System.Text.Json.Nodes.JsonObject
-                                    {
-                                        ["description"] = descProp.GetString() ?? "",
-                                    }
-                                );
-                            }
-                        }
-                    }
-                    else if (root.TryGetProperty("screeners", out var screeners))
-                    {
-                        if (screeners.ValueKind == System.Text.Json.JsonValueKind.Array)
-                        {
-                            foreach (var moverElem in screeners.EnumerateArray())
-                            {
-                                if (moverElem.TryGetProperty("description", out var descProp))
-                                {
-                                    descriptions.Add(
-                                        new System.Text.Json.Nodes.JsonObject
-                                        {
-                                            ["description"] = descProp.GetString() ?? "",
-                                        }
-                                    );
-                                }
-                            }
-                        }
-                    }
-                }
-                catch { }
-            }
-            Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(descriptions));
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
         }
 
         public async Task PrintMarketMoversDescriptionsScreenersObjectAsync(string symbol)
         {
-            var moversJson = await GetTopMarketMoversRawJsonAsync(symbol, "up", "percent");
-            var descriptions = new List<System.Text.Json.Nodes.JsonObject>();
-            if (moversJson != null)
-            {
-                try
-                {
-                    using var doc = System.Text.Json.JsonDocument.Parse(moversJson);
-                    var root = doc.RootElement;
-                    List<System.Text.Json.JsonElement> elements = new();
-                    if (root.ValueKind == System.Text.Json.JsonValueKind.Array)
-                    {
-                        elements.AddRange(root.EnumerateArray());
-                    }
-                    else if (root.TryGetProperty("screeners", out var screeners))
-                    {
-                        if (screeners.ValueKind == System.Text.Json.JsonValueKind.Array)
-                        {
-                            elements.AddRange(screeners.EnumerateArray());
-                        }
-                    }
-                    foreach (var moverElem in elements)
-                    {
-                        if (moverElem.TryGetProperty("description", out var descProp))
-                        {
-                            descriptions.Add(
-                                new System.Text.Json.Nodes.JsonObject
-                                {
-                                    ["description"] = descProp.GetString() ?? ""
-                                }
-                            );
-                        }
-                    }
-                }
-                catch { }
-            }
-            var result = new System.Text.Json.Nodes.JsonObject
-            {
-                ["screeners"] = new System.Text.Json.Nodes.JsonArray(descriptions.ToArray()),
-            };
-            Console.WriteLine(
-                result.ToJsonString(
-                    new System.Text.Json.JsonSerializerOptions { WriteIndented = true }
-                )
+            // No output: raw JSON suppressed as requested
+            await Task.CompletedTask;
+        }
+
+        /// <summary>
+        /// Runs the BasicMovingAverageStrategy for a given symbol and returns the trade signal (BUY/SELL/HOLD/NO_SIGNAL).
+        /// </summary>
+        /// <param name="symbol">Ticker symbol (e.g., "AAPL")</param>
+        /// <param name="fastPeriod">Fast SMA period</param>
+        /// <param name="slowPeriod">Slow SMA period</param>
+        /// <param name="rsiPeriod">RSI period</param>
+        /// <returns>Trade signal string</returns>
+        public async Task<string> GetMovingAverageTradeSignalAsync(
+            string symbol,
+            int fastPeriod = 50,
+            int slowPeriod = 200,
+            int rsiPeriod = 14
+        )
+        {
+            var accessToken = _auth.GetAccessToken();
+            if (string.IsNullOrEmpty(accessToken))
+                throw new InvalidOperationException(
+                    "No access token available. Authenticate first."
+                );
+
+            var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            return await strategy.GetTradeSignalAsync(symbol, fastPeriod, slowPeriod, rsiPeriod);
+        }
+
+        /// <summary>
+        /// Runs the BasicMovingAverageStrategy for a given symbol and prints the trade signal (BUY/SELL/HOLD/NO_SIGNAL).
+        /// </summary>
+        public async Task PrintMovingAverageTradeSignalAsync(
+            string symbol,
+            int fastPeriod = 50,
+            int slowPeriod = 200,
+            int rsiPeriod = 14
+        )
+        {
+            string signal = await GetMovingAverageTradeSignalAsync(
+                symbol,
+                fastPeriod,
+                slowPeriod,
+                rsiPeriod
             );
+            Console.WriteLine($"Trade signal for {symbol}: {signal}");
         }
     }
 }

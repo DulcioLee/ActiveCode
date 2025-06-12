@@ -28,7 +28,8 @@ namespace TradingBot.Auth
         {
             try
             {
-                return $"https://api.schwabapi.com/v1/oauth/authorize?client_id={Uri.EscapeDataString(clientId)}&redirect_uri={Uri.EscapeDataString(redirectUri)}";
+                // Always request the MarketData scope
+                return $"https://api.schwabapi.com/v1/oauth/authorize?client_id={Uri.EscapeDataString(clientId)}&redirect_uri={Uri.EscapeDataString(redirectUri)}&scope=MarketData";
             }
             catch (Exception ex)
             {

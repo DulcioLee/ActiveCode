@@ -21,9 +21,13 @@ class Program
             await bot.PrintAccountsAsync();
             await bot.PrintMarketMoversAsync();
 
-            // Example: check for market movers for any symbol (user can change this symbol)
-            string userSymbol = "$DJI"; // Change this to any Schwab-supported symbol, e.g. "AAPL", "$SPX.X", etc.
-            await bot.PrintMarketMoversRawJsonAsync(userSymbol);
+            // Run and print the result of the BasicMovingAverageStrategy for AAPL with Schwab-supported periods
+            await bot.PrintMovingAverageTradeSignalAsync(
+                "AAPL",
+                fastPeriod: 5,
+                slowPeriod: 10,
+                rsiPeriod: 5
+            );
 
             // Keep the console open for user review
             Console.ReadLine();
