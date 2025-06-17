@@ -1,20 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace TradingBot.Indicators
 {
-    public class SMAIndicator
+    public static class SMAIndicator
     {
         /// <summary>
-        /// Calculates the simple moving average for the given prices.
+        /// Calculates the simple moving average for the given prices and period.
         /// </summary>
-        public double Calculate(IList<double> prices)
+        public static double Calculate(IList<double> prices, int period)
         {
-            if (prices == null || prices.Count == 0)
+            if (prices == null || prices.Count < period)
                 return 0;
-            return prices.Average();
+            return prices.Skip(prices.Count - period).Take(period).Average();
         }
     }
 }

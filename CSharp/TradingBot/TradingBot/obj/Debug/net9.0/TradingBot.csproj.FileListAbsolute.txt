@@ -1,3 +1,4 @@
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\screeners.json
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\TradingBot.staticwebassets.endpoints.json
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\TradingBot.exe
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\TradingBot.deps.json
@@ -54,3 +55,6 @@ L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\obj\Debug\net9.0\refint\TradingB
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\obj\Debug\net9.0\TradingBot.pdb
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\obj\Debug\net9.0\TradingBot.genruntimeconfig.cache
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\obj\Debug\net9.0\ref\TradingBot.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\OpenAI.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\System.ClientModel.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\System.Memory.Data.dll

@@ -9,14 +9,20 @@ class Program
         try
         {
             // Schwab credentials
-            const string clientId = TradingBot.Secrets.ClientId;
-            const string clientSecret = TradingBot.Secrets.ClientSecret;
-            const string redirectUri = TradingBot.Secrets.RedirectUri;
+            var clientId = TradingBot.Secrets.ClientId;
+            var clientSecret = TradingBot.Secrets.ClientSecret;
+            var redirectUri = TradingBot.Secrets.RedirectUri;
 
             var auth = new SchwabAuth(clientId, clientSecret, redirectUri);
-            var bot = new TradingBotService(auth);
+
+            var openAiApiKey = Environment.GetEnvironmentVariable("OPENAI_API_KEY") ?? TradingBot.Secrets.OpenAIApiKey;
+            var sentimentAnalyzer = new SentimentAnalyzer(openAiApiKey);
+            var bot = new TradingBotService(auth, sentimentAnalyzer);
             if (!await bot.AuthenticateAsync())
                 return;
+
+            // Test all screeners and print debug output and summary
+            await bot.TestScreenersAndPrintSummaryAsync(TradingBot.DefaultScreeners.ScreenerIds);
 
             await bot.PrintAccountsAsync();
             await bot.PrintMarketMoversAsync();

@@ -51,13 +51,6 @@ namespace TradingBot.ApiClients
             _httpClient.DefaultRequestHeaders.Accept.Add(
                 new MediaTypeWithQualityHeaderValue("application/json")
             );
-            // Print Accept-Encoding header and decompression status
-            Console.WriteLine(
-                $"[DEBUG] Accept-Encoding header: {_httpClient.DefaultRequestHeaders.AcceptEncoding}"
-            );
-            Console.WriteLine(
-                $"[DEBUG] HttpClientHandler.AutomaticDecompression: {handler.AutomaticDecompression}"
-            );
         }
 
         /// <summary>
@@ -79,19 +72,13 @@ namespace TradingBot.ApiClients
                 && safePeriod != 30
             )
             {
-                Console.WriteLine(
-                    $"[WARN] Requested period {period} is not supported by Schwab. Using period=5."
-                );
+                // Removed: warn about unsupported period
                 safePeriod = 5;
             }
             // Schwab: when periodType=day, frequencyType must be minute
             string endpoint =
                 $"pricehistory?symbol={symbol}&periodType=day&period={safePeriod}&frequencyType=minute&frequency=1";
-            // Debug output for request
-            Console.WriteLine($"[DEBUG] Request URL: {_httpClient.BaseAddress}{endpoint}");
-            Console.WriteLine(
-                $"[DEBUG] Authorization header: {_httpClient.DefaultRequestHeaders.Authorization}"
-            );
+            // Removed: debug output for request and authorization
             var response = await _httpClient.GetAsync(endpoint);
             var content = await response.Content.ReadAsStringAsync();
             if (!response.IsSuccessStatusCode)

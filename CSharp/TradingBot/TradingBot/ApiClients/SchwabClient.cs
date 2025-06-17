@@ -44,6 +44,8 @@ namespace TradingBot.ApiClients
             var content = await response.Content.ReadAsStringAsync();
             if (response.IsSuccessStatusCode)
                 return content;
+            Console.WriteLine($"[ERROR] Request failed: {response.StatusCode} {response.ReasonPhrase}");
+            Console.WriteLine($"[ERROR] Response body: {content}");
             return null;
         }
 
@@ -88,27 +90,54 @@ namespace TradingBot.ApiClients
             {
                 using var doc = JsonDocument.Parse(json);
                 var root = doc.RootElement;
-                if (root.ValueKind != JsonValueKind.Array)
-                    return null;
-                var result = new List<MarketMover>();
-                foreach (var moverElem in root.EnumerateArray())
+                // Schwab returns { "screeners": [ ... ] }
+                if (root.ValueKind == JsonValueKind.Object && root.TryGetProperty("screeners", out var screenersArray) && screenersArray.ValueKind == JsonValueKind.Array)
                 {
-                    var mover = new MarketMover();
-                    if (moverElem.TryGetProperty("symbol", out var symProp))
-                        mover.Symbol = symProp.GetString() ?? "";
-                    if (moverElem.TryGetProperty("description", out var descProp))
-                        mover.Description = descProp.GetString() ?? "";
-                    if (moverElem.TryGetProperty("change", out var changeProp))
-                        mover.Change = changeProp.GetDecimal();
-                    if (moverElem.TryGetProperty("last", out var lastProp))
-                        mover.Last = lastProp.GetDecimal();
-                    if (moverElem.TryGetProperty("totalVolume", out var volProp))
-                        mover.TotalVolume = volProp.GetInt32();
-                    if (moverElem.TryGetProperty("direction", out var dirProp))
-                        mover.Direction = dirProp.GetString() ?? "";
-                    result.Add(mover);
+                    var result = new List<MarketMover>();
+                    foreach (var moverElem in screenersArray.EnumerateArray())
+                    {
+                        var mover = new MarketMover();
+                        if (moverElem.TryGetProperty("symbol", out var symProp))
+                            mover.Symbol = symProp.GetString() ?? "";
+                        if (moverElem.TryGetProperty("description", out var descProp))
+                            mover.Description = descProp.GetString() ?? "";
+                        if (moverElem.TryGetProperty("netChange", out var changeProp))
+                            mover.Change = changeProp.GetDecimal();
+                        if (moverElem.TryGetProperty("lastPrice", out var lastProp))
+                            mover.Last = lastProp.GetDecimal();
+                        if (moverElem.TryGetProperty("totalVolume", out var volProp))
+                            mover.TotalVolume = volProp.GetInt32();
+                        // netPercentChange or direction may not exist; skip if missing
+                        if (moverElem.TryGetProperty("direction", out var dirProp))
+                            mover.Direction = dirProp.GetString() ?? "";
+                        result.Add(mover);
+                    }
+                    return result;
                 }
-                return result;
+                // fallback: if root is array (old logic)
+                if (root.ValueKind == JsonValueKind.Array)
+                {
+                    var result = new List<MarketMover>();
+                    foreach (var moverElem in root.EnumerateArray())
+                    {
+                        var mover = new MarketMover();
+                        if (moverElem.TryGetProperty("symbol", out var symProp))
+                            mover.Symbol = symProp.GetString() ?? "";
+                        if (moverElem.TryGetProperty("description", out var descProp))
+                            mover.Description = descProp.GetString() ?? "";
+                        if (moverElem.TryGetProperty("change", out var changeProp))
+                            mover.Change = changeProp.GetDecimal();
+                        if (moverElem.TryGetProperty("last", out var lastProp))
+                            mover.Last = lastProp.GetDecimal();
+                        if (moverElem.TryGetProperty("totalVolume", out var volProp))
+                            mover.TotalVolume = volProp.GetInt32();
+                        if (moverElem.TryGetProperty("direction", out var dirProp))
+                            mover.Direction = dirProp.GetString() ?? "";
+                        result.Add(mover);
+                    }
+                    return result;
+                }
+                return null;
             }
             catch
             {

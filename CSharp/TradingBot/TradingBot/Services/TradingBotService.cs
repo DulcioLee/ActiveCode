@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TradingBot.Auth;
 using TradingBot.ApiClients;
+using TradingBot.Services;
 
 namespace TradingBot.Services
 {
@@ -10,10 +11,12 @@ namespace TradingBot.Services
     {
         private readonly SchwabAuth _auth;
         private SchwabClient? _client;
+        private readonly SentimentAnalyzer _sentimentAnalyzer;
 
-        public TradingBotService(SchwabAuth auth)
+        public TradingBotService(SchwabAuth auth, SentimentAnalyzer sentimentAnalyzer)
         {
             _auth = auth;
+            _sentimentAnalyzer = sentimentAnalyzer;
         }
 
         public async Task<bool> AuthenticateAsync()
@@ -214,7 +217,7 @@ namespace TradingBot.Services
                 );
 
             var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
-            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient, _sentimentAnalyzer);
             return await strategy.GetTradeSignalAsync(symbol, fastPeriod, slowPeriod, rsiPeriod);
         }
 
@@ -276,7 +279,7 @@ namespace TradingBot.Services
                     "No access token available. Authenticate first."
                 );
             var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
-            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient, _sentimentAnalyzer);
             while (true)
             {
                 Console.WriteLine(
@@ -285,7 +288,8 @@ namespace TradingBot.Services
                 var movers = await GetTopMarketMoversAsync(moverSymbol, direction, change);
                 if (movers == null || movers.Count == 0)
                 {
-                    Console.WriteLine("[WARN] No market movers found.");
+                    // No movers found for this screener; skip and move on silently
+                    continue;
                 }
                 else
                 {
@@ -347,15 +351,14 @@ namespace TradingBot.Services
                     "No access token available. Authenticate first."
                 );
             var marketDataClient = new TradingBot.ApiClients.SchwabMarketDataClient(accessToken);
-            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient);
+            var strategy = new TradingBot.Strategies.BasicMovingAverageStrategy(marketDataClient, _sentimentAnalyzer);
             var allSymbols = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var screenerId in screenerIds)
             {
-                Console.WriteLine($"\n[INFO] Fetching market movers for screener: {screenerId}");
                 var movers = await GetTopMarketMoversAsync(screenerId, direction, change);
                 if (movers == null || movers.Count == 0)
                 {
-                    Console.WriteLine($"[WARN] No movers found for {screenerId}.");
+                    // No movers found for this screener; skip and move on silently
                     continue;
                 }
                 foreach (var mover in movers)
@@ -366,7 +369,6 @@ namespace TradingBot.Services
             Console.WriteLine($"\n[INFO] Total unique symbols to analyze: {allSymbols.Count}");
             foreach (var symbol in allSymbols)
             {
-                Console.WriteLine($"\n[INFO] Analyzing symbol: {symbol}");
                 try
                 {
                     string signal = await strategy.GetTradeSignalAsync(
@@ -375,13 +377,40 @@ namespace TradingBot.Services
                         slowPeriod,
                         rsiPeriod
                     );
-                    Console.WriteLine($"[RESULT] {symbol}: Trade Signal = {signal}");
+                    if (signal != "NO_SIGNAL")
+                    {
+                        Console.WriteLine($"\n[INFO] Analyzing symbol: {symbol}");
+                        Console.WriteLine($"[RESULT] {symbol}: Trade Signal = {signal}");
+                    }
+                    // else: ignore and move on
                 }
                 catch (Exception ex)
                 {
                     Console.WriteLine($"[ERROR] Analysis failed for {symbol}: {ex.Message}");
                 }
             }
+        }
+
+        public async Task TestScreenersAndPrintSummaryAsync(
+            IEnumerable<string> screenerIds,
+            string direction = "up",
+            string change = "percent"
+        )
+        {
+            var summary = new List<string>();
+            foreach (var screenerId in screenerIds)
+            {
+                var movers = await GetTopMarketMoversAsync(screenerId, direction, change);
+                if (movers != null && movers.Count > 0)
+                {
+                    summary.Add($"[OK] {screenerId}: {movers.Count} movers");
+                }
+                // else: do not add to summary
+            }
+            Console.WriteLine("\n=== Screener Test Summary ===");
+            foreach (var line in summary)
+                Console.WriteLine(line);
+            Console.WriteLine("============================\n");
         }
     }
 }
