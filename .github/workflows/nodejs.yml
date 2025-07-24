@@ -31,6 +31,11 @@ jobs:
           if [ -f Simple-Website/package.json ]; then
             cd Simple-Website && npm test
           fi
+      - name: Audit Node.js dependencies
+        run: |
+          if [ -f Simple-Website/package.json ]; then
+            cd Simple-Website && npm audit --audit-level=moderate || echo "npm audit found issues"
+          fi
   build-dotnet:
     runs-on: windows-latest
     steps:
@@ -45,3 +50,5 @@ jobs:
         run: dotnet build CSharp/TradingBot/TradingBot/TradingBot.csproj --no-restore --configuration Release
       - name: Test
         run: dotnet test CSharp/TradingBot/TradingBot/TradingBot.csproj --no-build --verbosity normal
+      - name: Check .NET package vulnerabilities
+        run: dotnet list CSharp/TradingBot/TradingBot/TradingBot.csproj package --vulnerable || echo "dotnet list found issues"
