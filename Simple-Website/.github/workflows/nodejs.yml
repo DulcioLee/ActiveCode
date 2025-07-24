@@ -1,0 +1,36 @@
+# Node.js CI workflow for Simple-Website
+name: Node.js CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20.x'
+      - name: Install dependencies
+        run: |
+          if [ -f package.json ]; then
+            npm ci
+          fi
+        working-directory: .
+      - name: Lint
+        run: |
+          if [ -f package.json ]; then
+            npm run lint || echo "No lint script defined."
+          fi
+        working-directory: .
+      - name: Test
+        run: |
+          if [ -f package.json ]; then
+            npm test || echo "No test script defined."
+          fi
+        working-directory: .

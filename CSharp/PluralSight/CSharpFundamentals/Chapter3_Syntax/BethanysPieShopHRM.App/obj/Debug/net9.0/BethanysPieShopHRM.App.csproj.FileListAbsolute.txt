@@ -1,0 +1,15 @@
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\bin\Debug\net9.0\BethanysPieShopHRM.App.exe
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\bin\Debug\net9.0\BethanysPieShopHRM.App.deps.json
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\bin\Debug\net9.0\BethanysPieShopHRM.App.runtimeconfig.json
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\bin\Debug\net9.0\BethanysPieShopHRM.App.dll
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\bin\Debug\net9.0\BethanysPieShopHRM.App.pdb
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.GeneratedMSBuildEditorConfig.editorconfig
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.AssemblyInfoInputs.cache
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.AssemblyInfo.cs
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.csproj.CoreCompileInputs.cache
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.sourcelink.json
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.dll
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\refint\BethanysPieShopHRM.App.dll
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.pdb
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\BethanysPieShopHRM.App.genruntimeconfig.cache
+L:\Code\ActiveCode\CSharp\PluralSight\CSharpFundamentals\Chapter3_Syntax\BethanysPieShopHRM.App\obj\Debug\net9.0\ref\BethanysPieShopHRM.App.dll

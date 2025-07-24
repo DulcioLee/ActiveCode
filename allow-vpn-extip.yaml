@@ -1,4 +1,0 @@
-constraint: constraints/compute.vmExternalIpAccess
-listPolicy:
-  allowedValues:
-    - is:projects/PROJECT_ID/zones/us-central1-a/instances/wg-vpn
