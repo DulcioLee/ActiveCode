@@ -1,0 +1,16 @@
+{
+  "name": "simple-website",
+  "version": "1.0.0",
+  "description": "A simple static website with optional npm scripts.",
+  "main": "app.js",
+  "scripts": {
+    "start": "echo 'No server defined. Open index.html in your browser.'",
+    "lint": "echo 'No linting configured.'",
+    "test": "echo 'No tests specified.'"
+  },
+  "keywords": ["static", "website", "simple"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
