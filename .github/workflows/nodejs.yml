@@ -52,3 +52,31 @@ jobs:
         run: dotnet test CSharp/TradingBot/TradingBot/TradingBot.csproj --no-build --verbosity normal
       - name: Check .NET package vulnerabilities
         run: dotnet list CSharp/TradingBot/TradingBot/TradingBot.csproj package --vulnerable || echo "dotnet list found issues"
+  build-cs12dotnet8:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Restore dependencies
+        run: dotnet restore CSharp/cs12dotnet8/Chapter01/Chapter01.sln
+      - name: Build
+        run: dotnet build CSharp/cs12dotnet8/Chapter01/Chapter01.sln --no-restore --configuration Release
+      - name: Test
+        run: dotnet test CSharp/cs12dotnet8/Chapter01/Chapter01.sln --no-build --verbosity normal
+  build-bethanyspieshophrm:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Restore dependencies
+        run: dotnet restore CSharp/PluralSight/CSharpFundamentals/Chapter3_Syntax/BethanysPieShopHRM.App/BethanysPieShopHRM.App.csproj
+      - name: Build
+        run: dotnet build CSharp/PluralSight/CSharpFundamentals/Chapter3_Syntax/BethanysPieShopHRM.App/BethanysPieShopHRM.App.csproj --no-restore --configuration Release
+      - name: Test
+        run: dotnet test CSharp/PluralSight/CSharpFundamentals/Chapter3_Syntax/BethanysPieShopHRM.App/BethanysPieShopHRM.App.csproj --no-build --verbosity normal
