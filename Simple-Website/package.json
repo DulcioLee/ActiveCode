@@ -5,12 +5,15 @@
   "main": "app.js",
   "scripts": {
     "start": "echo 'No server defined. Open index.html in your browser.'",
-    "lint": "echo 'No linting configured.'",
-    "test": "echo 'No tests specified.'"
+    "lint": "eslint . --ext .js",
+    "test": "jest"
   },
   "keywords": ["static", "website", "simple"],
   "author": "",
   "license": "MIT",
-  "devDependencies": {},
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "jest": "^29.0.0"
+  },
   "dependencies": {}
 }

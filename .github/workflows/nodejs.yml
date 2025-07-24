@@ -29,5 +29,5 @@ jobs:
       - name: Test
         run: |
           if [ -f Simple-Website/package.json ]; then
-            cd Simple-Website && npm test || echo "No test script defined."
+            cd Simple-Website && npm test
           fi
