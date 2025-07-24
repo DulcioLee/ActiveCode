@@ -31,3 +31,17 @@ jobs:
           if [ -f Simple-Website/package.json ]; then
             cd Simple-Website && npm test
           fi
+  build-dotnet:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Restore dependencies
+        run: dotnet restore CSharp/TradingBot/TradingBot/TradingBot.csproj
+      - name: Build
+        run: dotnet build CSharp/TradingBot/TradingBot/TradingBot.csproj --no-restore --configuration Release
+      - name: Test
+        run: dotnet test CSharp/TradingBot/TradingBot/TradingBot.csproj --no-build --verbosity normal
