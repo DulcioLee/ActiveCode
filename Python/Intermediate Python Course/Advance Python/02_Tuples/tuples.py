@@ -114,3 +114,6 @@ print("Result of multiplying each item by 2:", result)
 # Another example: Create a list of squares of numbers from 1 to 10
 squares = [n**2 for n in range(1, 11)]
 print("Squares of numbers from 1 to 10:", squares)
+
+def hero(moveright):
+    print("The hero moves right")
