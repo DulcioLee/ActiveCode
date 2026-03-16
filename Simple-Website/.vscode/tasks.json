@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Simple-Website app.js",
+			"type": "shell",
+			"command": "node app.js",
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

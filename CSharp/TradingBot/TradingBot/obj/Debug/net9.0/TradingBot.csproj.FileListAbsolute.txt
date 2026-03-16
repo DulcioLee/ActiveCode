@@ -58,3 +58,12 @@ L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\obj\Debug\net9.0\ref\TradingBot.
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\OpenAI.dll
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\System.ClientModel.dll
 L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\System.Memory.Data.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.runner.visualstudio.testadapter.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.runner.reporters.netcoreapp10.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.runner.utility.netcoreapp10.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\Castle.Core.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\Moq.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.abstractions.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.assert.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.core.dll
+L:\Code\ActiveCode\CSharp\TradingBot\TradingBot\bin\Debug\net9.0\xunit.execution.dotnet.dll
