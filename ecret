@@ -1,0 +1,10 @@
+[35mREADME.md[m[36m:[m- `USAJOBS_[1;31mAPI_KEY[m`
+Binary file [35mapp/collectors/__pycache__/usajobs_collector.cpython-313.pyc[m matches
+[35mapp/collectors/usajobs_collector.py[m[36m:[m    [1;31mapi_key[m = os.getenv("USAJOBS_[1;31mAPI_KEY[m")
+[35mapp/collectors/usajobs_collector.py[m[36m:[m    if not [1;31mapi_key[m:
+[35mapp/collectors/usajobs_collector.py[m[36m:[m        raise ValueError("USAJOBS_[1;31mAPI_KEY[m is not set in .env")
+[35mapp/collectors/usajobs_collector.py[m[36m:[m        "Authorization-Key": [1;31mapi_key[m,
+[35mapp/collectors/usajobs_collector.py[m[36m:[m    [1;31mapi_key[m = os.getenv("USAJOBS_[1;31mAPI_KEY[m")
+[35mapp/collectors/usajobs_collector.py[m[36m:[m    if not [1;31mapi_key[m:
+[35mapp/collectors/usajobs_collector.py[m[36m:[m        raise ValueError("USAJOBS_[1;31mAPI_KEY[m is not set in .env")
+[35mapp/collectors/usajobs_collector.py[m[36m:[m        "Authorization-Key": [1;31mapi_key[m,

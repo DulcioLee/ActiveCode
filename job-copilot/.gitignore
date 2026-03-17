@@ -1,0 +1,27 @@
+# Environment files
+.env
+.env.*
+*.env
+
+# Secrets
+secrets.json
+config.json
+
+# Python
+__pycache__/
+*.pyc
+
+# Virtual envs
+venv/
+.envrc
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
