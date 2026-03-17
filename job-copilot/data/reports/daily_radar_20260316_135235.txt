@@ -1,0 +1,279 @@
+DAILY JOB RADAR
+============================================================
+Generated: 2026-03-16T13:52:35.875484
+Criteria: status=new, score>=80, posted within last 14 days, limit=25
+
+1. Senior Software Engineer - Consumer Engineering Test Infrastructure
+   Company: coinbase
+   Score: 168
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:35
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Infrastructure
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7350279?gh_jid=7350279
+
+2. Software Engineer, Accounts
+   Company: vercel
+   Score: 163
+   Source: greenhouse
+   Posted: 2026-03-05 17:36:16
+   Remote: remote
+   Location: Remote - United States
+   Department: Engineering
+   Type: None
+   URL: https://job-boards.greenhouse.io/vercel/jobs/5430088004
+
+3. Software Engineer, Accounts
+   Company: vercel
+   Score: 163
+   Source: greenhouse
+   Posted: 2026-03-05 17:36:16
+   Remote: remote
+   Location: Remote - United States
+   Department: Engineering
+   Type: None
+   URL: https://job-boards.greenhouse.io/vercel/jobs/5431123004
+
+4. Senior Software Engineer, Backend - Platform (Payments)
+   Company: coinbase
+   Score: 145
+   Source: greenhouse
+   Posted: 2026-03-12 19:07:48
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7697483?gh_jid=7697483
+
+5. Senior Software Engineer, Backend (Platform - Financial Eng) 
+   Company: coinbase
+   Score: 145
+   Source: greenhouse
+   Posted: 2026-03-12 18:44:09
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7670920?gh_jid=7670920
+
+6. Senior Software Engineer (Platform- Account Platform)
+   Company: coinbase
+   Score: 145
+   Source: greenhouse
+   Posted: 2026-03-12 09:37:34
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7660227?gh_jid=7660227
+
+7. Senior Software Engineer, SRE
+   Company: coinbase
+   Score: 138
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:50
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Infrastructure
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7576755?gh_jid=7576755
+
+8. Senior Software Engineer, Echo
+   Company: coinbase
+   Score: 138
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:49
+   Remote: remote
+   Location: Remote - UK
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7569402?gh_jid=7569402
+
+9. Software Engineer, Secrets Infrastructure
+   Company: stripe
+   Score: 135
+   Source: greenhouse
+   Posted: 2026-03-13 19:00:45
+   Remote: remote
+   Location: na
+   Department: 8612 Security Infrastructure
+   Type: None
+   URL: https://stripe.com/jobs/search?gh_jid=7396679
+
+10. Senior Software Engineer, Backend (Developer - Foundations)
+   Company: coinbase
+   Score: 135
+   Source: greenhouse
+   Posted: 2026-03-12 14:18:31
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7476676?gh_jid=7476676
+
+11. Senior Software Engineer, Backend - Platform (FinHub - Ledger)
+   Company: coinbase
+   Score: 135
+   Source: greenhouse
+   Posted: 2026-03-12 14:03:10
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7255761?gh_jid=7255761
+
+12. Senior Site Reliability Engineer, Identity Platform
+   Company: coinbase
+   Score: 133
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:43
+   Remote: remote
+   Location: Remote - USA
+   Department: IT
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7516971?gh_jid=7516971
+
+13. Software Engineer, Domains
+   Company: vercel
+   Score: 133
+   Source: greenhouse
+   Posted: 2026-03-05 17:36:16
+   Remote: remote
+   Location: Remote - United States
+   Department: Engineering
+   Type: None
+   URL: https://job-boards.greenhouse.io/vercel/jobs/5813134004
+
+14. Software Engineer, DevSec
+   Company: coinbase
+   Score: 128
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:54
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Security
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7595352?gh_jid=7595352
+
+15. Senior Software Engineer, Backend - Blockchain Platform (Staking Data)
+   Company: coinbase
+   Score: 128
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:50
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7573222?gh_jid=7573222
+
+16. Senior Software Engineer, Backend (Consumer - Growth & App Infra)
+   Company: coinbase
+   Score: 128
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:48
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7565751?gh_jid=7565751
+
+17. Software Engineer, Full Stack (EAA)
+   Company: coinbase
+   Score: 128
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:42
+   Remote: remote
+   Location: Remote - Brazil
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7584070?gh_jid=7584070
+
+18. Senior Software Engineer, Frontend - Identity
+   Company: coinbase
+   Score: 128
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:39
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Frontend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7395606?gh_jid=7395606
+
+19. Senior Software Engineer, Backend - (Consumer Foundations)
+   Company: coinbase
+   Score: 125
+   Source: greenhouse
+   Posted: 2026-03-14 01:53:06
+   Remote: remote
+   Location: Remote - Singapore
+   Department: Engineering
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7595047?gh_jid=7595047
+
+20. Staff Software Engineer (Platform - Product Foundations)
+   Company: coinbase
+   Score: 120
+   Source: greenhouse
+   Posted: 2026-03-12 18:33:56
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7685208?gh_jid=7685208
+
+21. Staff Software Engineer, Backend - Platform (FinHub - Ledger)
+   Company: coinbase
+   Score: 120
+   Source: greenhouse
+   Posted: 2026-03-12 14:47:41
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7482196?gh_jid=7482196
+
+22. Full-Stack Software Engineer, Ads
+   Company: discord
+   Score: 120
+   Source: greenhouse
+   Posted: 2026-03-11 13:32:20
+   Remote: onsite
+   Location: San Francisco Bay Area
+   Department: Product Engineering
+   Type: None
+   URL: https://job-boards.greenhouse.io/discord/jobs/8362007002
+
+23. Software Engineer, Backend (Consumer - Advanced Trading)
+   Company: coinbase
+   Score: 118
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:53
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7591861?gh_jid=7591861
+
+24. Senior Software Engineer, Infrastructure - Platform Compute
+   Company: coinbase
+   Score: 118
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:50
+   Remote: remote
+   Location: Remote - USA
+   Department: Engineering - Infrastructure
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7576764?gh_jid=7576764
+
+25. Senior Software Engineer, Backend (Institutional - Markets)
+   Company: coinbase
+   Score: 118
+   Source: greenhouse
+   Posted: 2026-03-06 00:54:48
+   Remote: remote
+   Location: Remote - Netherlands
+   Department: Engineering - Backend
+   Type: None
+   URL: https://www.coinbase.com/careers/positions/7565647?gh_jid=7565647

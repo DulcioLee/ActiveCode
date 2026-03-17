@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.title }} - Job Copilot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background: #f7f7f9;
+            color: #222;
+        }
+
+        a {
+            color: #0a58ca;
+            text-decoration: none;
+        }
+
+        .top-link {
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 1fr));
+            gap: 12px 20px;
+            margin-top: 16px;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .value {
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .score {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .description {
+            white-space: pre-wrap;
+            line-height: 1.45;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #e8e8e8;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f0f0f3;
+        }
+
+        .status-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .status-actions form,
+        .generate-form {
+            margin: 0;
+        }
+
+        .status-actions button,
+        .generate-form button {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #f8f8fb;
+            cursor: pointer;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #ececf3;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .resume-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .resume-item {
+            border: 1px solid #e5e5ea;
+            border-radius: 8px;
+            padding: 14px;
+            background: #fafafe;
+        }
+
+        .resume-meta {
+            color: #555;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        .fit-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: #ececf3;
+            margin-right: 8px;
+        }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 16px;
+            align-items: center;
+        }
+
+        .section-block {
+            white-space: pre-wrap;
+            line-height: 1.5;
+            background: #fafafe;
+            border: 1px solid #e6e6ef;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .section-title {
+            margin-top: 18px;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+    <a class="top-link" href="/jobs/">← Back to jobs list</a>
+
+    <div class="card">
+        <h1>{{ job.title }}</h1>
+        <p><strong>{{ job.company }}</strong></p>
+
+        <div class="score">Score: {{ job.score if job.score is not none else "—" }}</div>
+        <div class="status-badge">Status: {{ job.status or "—" }}</div>
+
+        <div class="actions-row">
+            <form class="generate-form" method="post" action="/jobs/jobs/{{ job.id }}/generate-resume">
+                <input type="hidden" name="next_url" value="/jobs/jobs/{{ job.id }}">
+                <button type="submit">Generate Tailored Resume</button>
+            </form>
+        </div>
+
+        <div class="status-actions">
+            {% for item in allowed_statuses %}
+            <form method="post" action="/jobs/jobs/{{ job.id }}/status">
+                <input type="hidden" name="status" value="{{ item }}">
+                <input type="hidden" name="next_url" value="/jobs/jobs/{{ job.id }}">
+                <button type="submit">{{ item|capitalize }}</button>
+            </form>
+            {% endfor %}
+        </div>
+
+        <div class="grid">
+            <div>
+                <div class="label">Source</div>
+                <div class="value">{{ job.source or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Source Job ID</div>
+                <div class="value">{{ job.source_job_id or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Location</div>
+                <div class="value">{{ job.location or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Remote Type</div>
+                <div class="value">{{ job.remote_type or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Department</div>
+                <div class="value">{{ job.department or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Team</div>
+                <div class="value">{{ job.team or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Employment Type</div>
+                <div class="value">{{ job.employment_type or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Contact Email</div>
+                <div class="value">
+                    {% if job.contact_email %}
+                    <a href="mailto:{{ job.contact_email }}">{{ job.contact_email }}</a>
+                    {% else %}
+                    —
+                    {% endif %}
+                </div>
+            </div>
+            <div>
+                <div class="label">Posted Date</div>
+                <div class="value">{{ job.posted_date or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Discovered Date</div>
+                <div class="value">{{ job.discovered_date or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Job Link</div>
+                <div class="value">
+                    {% if job.url %}
+                    <a href="{{ job.url }}" target="_blank">Open original posting</a>
+                    {% else %}
+                    —
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Tailored Resumes</h2>
+
+        {% if tailored_resumes %}
+        <div class="resume-list">
+            {% for resume in tailored_resumes %}
+            <div class="resume-item">
+                <div>
+                    <strong>Resume #{{ resume.id }}</strong>
+                </div>
+                <div class="resume-meta">
+                    <span class="fit-badge">Fit Score: {{ resume.fit_score if resume.fit_score is not none else "—" }}</span>
+                    <span class="fit-badge">Fit Level: {{ resume.fit_level or "—" }}</span>
+                    <span>Created: {{ resume.created_at or "—" }}</span>
+                </div>
+                <div class="resume-meta" style="margin-top: 10px;">
+                    <a href="/jobs/tailored-resumes/{{ resume.id }}">Open tailored resume</a>
+                </div>
+                {% if resume.fit_notes %}
+                <div class="resume-meta" style="margin-top: 8px;">
+                    <div style="font-size:13px;color:#444;white-space:pre-wrap;">
+                        <strong>Evidence Preview:</strong>
+                        {% set preview_lines = resume.fit_notes.split('\n')[:4] %}
+                        {% for line in preview_lines %}
+                            {{ line }}<br>
+                        {% endfor %}
+                        {% if resume.fit_notes.split('\n')|length > 4 %}
+                            <span style="color:#888;font-size:12px;">...more in full resume</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No tailored resumes generated for this job yet.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Why it scored this way</h2>
+
+        {% if matches %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterion</th>
+                    <th>Weight</th>
+                    <th>Matched Value</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in matches %}
+                <tr>
+                    <td>{{ match.criterion }}</td>
+                    <td>{{ match.weight }}</td>
+                    <td>{{ match.matched_value or "—" }}</td>
+                    <td>{{ match.notes or "—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No score explanation records found.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Parsed Job Sections</h2>
+
+        {% if parsed_sections.about_company %}
+        <div class="section-title"><strong>About Company</strong></div>
+        <div class="section-block">{{ parsed_sections.about_company }}</div>
+        {% endif %}
+
+        {% if parsed_sections.about_role %}
+        <div class="section-title"><strong>About Role</strong></div>
+        <div class="section-block">{{ parsed_sections.about_role }}</div>
+        {% endif %}
+
+        {% if parsed_sections.responsibilities %}
+        <div class="section-title"><strong>Responsibilities</strong></div>
+        <div class="section-block">{{ parsed_sections.responsibilities }}</div>
+        {% endif %}
+
+        {% if parsed_sections.requirements %}
+        <div class="section-title"><strong>Requirements</strong></div>
+        <div class="section-block">{{ parsed_sections.requirements }}</div>
+        {% endif %}
+
+        {% if parsed_sections.bonus %}
+        <div class="section-title"><strong>Bonus / Nice to Have</strong></div>
+        <div class="section-block">{{ parsed_sections.bonus }}</div>
+        {% endif %}
+
+        {% if parsed_sections.benefits %}
+        <div class="section-title"><strong>Benefits</strong></div>
+        <div class="section-block">{{ parsed_sections.benefits }}</div>
+        {% endif %}
+
+        {% if parsed_sections.general %}
+        <div class="section-title"><strong>General / Unclassified</strong></div>
+        <div class="section-block">{{ parsed_sections.general }}</div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Full Description</h2>
+        <div class="description">{{ job.description or "No description available." }}</div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Copilot - Radar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background: #f7f7f9;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .subtext {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .top-links {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .top-links a {
+            text-decoration: none;
+            color: #0a58ca;
+            font-weight: bold;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .job-title a {
+            text-decoration: none;
+            color: #0a58ca;
+        }
+
+        .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background: #ececf3;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 12px;
+        }
+
+        .empty {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-links">
+        <a href="/jobs">All Jobs</a>
+        <a href="/jobs/radar">Radar</a>
+        <a href="/jobs/saved">Saved Jobs</a>
+    </div>
+
+    <h1>Daily Job Radar</h1>
+    <div class="subtext">
+        Showing new jobs with score ≥ <strong>{{ min_score }}</strong>,
+        posted within the last <strong>{{ days }}</strong> day(s),
+        limited to <strong>{{ limit }}</strong> result(s).
+    </div>
+
+    {% if jobs %}
+        {% for job in jobs %}
+        <div class="card">
+            <div class="job-title">
+                <a href="/jobs/jobs/{{ job.id }}">{{ job.title }}</a>
+            </div>
+
+            <div class="meta">
+                <strong>{{ job.company }}</strong> · {{ job.source }} · {{ job.posted_date or "No posted date" }}
+            </div>
+
+            <div class="score">
+                Score: {{ job.score if job.score is not none else "—" }}
+            </div>
+
+            <div class="tags">
+                <span class="tag">{{ job.remote_type or "unknown" }}</span>
+                <span class="tag">{{ job.location or "no location" }}</span>
+                <span class="tag">{{ job.department or "no department" }}</span>
+                <span class="tag">{{ job.employment_type or "no type" }}</span>
+                <span class="tag">status: {{ job.status }}</span>
+            </div>
+
+            <div>
+                <a href="{{ job.url }}" target="_blank">Open original posting</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">
+            No jobs matched the radar criteria.
+        </div>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailored Resume #{{ tailored_resume.id }} - Job Copilot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 24px;
+            background: #f7f7f9;
+            color: #222;
+        }
+
+        a {
+            color: #0a58ca;
+            text-decoration: none;
+        }
+
+        .top-link {
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(240px, 1fr));
+            gap: 12px 20px;
+            margin-top: 16px;
+        }
+
+        .label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .value {
+            font-size: 15px;
+            margin-top: 4px;
+        }
+
+        .fit-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #ececf3;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+
+        .notes-block,
+        .resume-block {
+            white-space: pre-wrap;
+            line-height: 1.5;
+            background: #fafafe;
+            border: 1px solid #e6e6ef;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .resume-block {
+            font-family: Consolas, "Courier New", monospace;
+        }
+    </style>
+</head>
+<body>
+    <a class="top-link" href="/jobs/jobs/{{ job.id }}">← Back to job detail</a>
+
+    <div class="card">
+        <h1>Tailored Resume #{{ tailored_resume.id }}</h1>
+        <p><strong>{{ job.title }}</strong> at <strong>{{ job.company }}</strong></p>
+        <div class="meta-grid">
+            <div>
+                <div class="label">Fit Score</div>
+                <div class="value fit-badge">{{ tailored_resume.fit_score if tailored_resume.fit_score is not none else "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Fit Level</div>
+                <div class="value fit-badge">{{ tailored_resume.fit_level or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Created</div>
+                <div class="value">{{ tailored_resume.created_at or "—" }}</div>
+            </div>
+        </div>
+        <div style="margin-top: 18px;"></div>
+        <h2>Fit Explanation</h2>
+        <div class="notes-block">
+            {{ tailored_resume.fit_notes | replace('\n', '\n') }}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Generated Resume</h2>
+        <div class="resume-block">{{ tailored_resume.full_markdown }}</div>
+    </div>
+
+        <div style="margin-top: 12px;">
+            <span class="fit-badge">Fit Score: {{ tailored_resume.fit_score if tailored_resume.fit_score is not none else "—" }}</span>
+            <span class="fit-badge">Fit Level: {{ tailored_resume.fit_level or "—" }}</span>
+        </div>
+
+        <div class="meta-grid">
+            <div>
+                <div class="label">Job</div>
+                <div class="value">
+                    <a href="/jobs/jobs/{{ job.id }}">{{ job.title }}</a>
+                </div>
+            </div>
+            <div>
+                <div class="label">Created</div>
+                <div class="value">{{ tailored_resume.created_at or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Company</div>
+                <div class="value">{{ job.company or "—" }}</div>
+            </div>
+            <div>
+                <div class="label">Source</div>
+                <div class="value">{{ job.source or "—" }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Fit Notes</h2>
+        <div class="notes-block">{{ tailored_resume.fit_notes or "No fit notes available." }}</div>
+    </div>
+
+    <div class="card">
+        <h2>Generated Resume</h2>
+        <div class="resume-block">{{ tailored_resume.full_markdown or "No resume content available." }}</div>
+    </div>
+</body>
+</html>
